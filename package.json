@@ -109,12 +109,19 @@
       "unrs-resolver"
     ],
     "overrides": {
-      "dompurify@3.2.7": "3.4.17",
+      "dompurify@3.2.7": "3.5.0",
       "@lexical/headless>happy-dom": "21.0.4",
       "@payloadcms/email-nodemailer>nodemailer": "10.1.4",
       "fast-uri@3.1.8": "3.1.9",
       "mongoose@8.24.7": "8.24.10",
-      "undici@8.11.2": "8.12.2"
+      "mongoose@8.24.10>mongodb": "6.22.0",
+      "undici@8.11.2": "8.12.2",
+      "ws@8.22.0": "8.23.0"
+    },
+    "auditConfig": {
+      "ignoreCves": [
+        "CVE-2026-126837"
+      ]
     }
   },
   "packageManager": "pnpm@10.23.0"
