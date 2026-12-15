@@ -20,6 +20,7 @@ import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
+import { directMongoURL } from './utilities/directMongoURL'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -39,12 +40,7 @@ const smtpTransportOptions = {
 const localEmail = process.env.EMAIL_TRANSPORT === 'json'
 const localTransportOptions = { host: '127.0.0.1', jsonTransport: true }
 
-const mongoURL = process.env.MONGODB_URI
-if (!mongoURL) {
-	throw new Error(
-		'MONGODB_URI is not defined. Please set it in your environment.'
-	)
-}
+const mongoURL = directMongoURL(process.env.MONGODB_URI)
 
 const payloadSecret = process.env.PAYLOAD_SECRET
 if (!payloadSecret) {
@@ -91,7 +87,7 @@ export default buildConfig({
 	// This config helps us configure global or default features that the other editors can inherit
 	editor: defaultLexical,
 	db: mongooseAdapter({
-		url: process.env.MONGODB_URI || '',
+		url: mongoURL,
 		connectOptions: {
 			// weniger lange „hängen“, wenn ein Node in der Replica-Set mal zickt
 			serverSelectionTimeoutMS: 5000,
