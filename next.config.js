@@ -1,4 +1,5 @@
 import { withPayload } from '@payloadcms/next/withPayload'
+import { fileURLToPath } from 'node:url'
 
 import redirects from './redirects.js'
 
@@ -19,6 +20,7 @@ const nextConfig = {
 	outputFileTracingExcludes: { '/*': ['./test-results/**/*', './playwright-report/**/*', './tests/**/*', './experiments/**/*', './docs/**/*', './.quality-*'] },
 	// Use static generation and ISR without streaming a partially rendered loading shell.
 	cacheComponents: false,
+	cacheHandler: fileURLToPath(new URL('./cache-handler.cjs', import.meta.url)),
 	async headers() {
 		return [{ source: '/:path*', headers: [
 			{ key: 'X-Content-Type-Options', value: 'nosniff' },
